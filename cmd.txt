@@ -1,0 +1,61 @@
+python3 -m venv venv
+
+source venv/bin/activate
+
+TMPDIR=/home/dungdv/tmp pip install --no-cache-dir -r requirements.txt
+
+pip install ultralytics opencv-python numpy pillow matplotlib
+
+
+## Validation
+
+```bash
+# Validate model trên validation set
+python3 -c "from ultralytics import YOLO; model = YOLO('runs/detect/cat_dog_detect/weights/best.pt'); model.val(data='data.yaml')"
+```
+
+## Export Model
+
+```bash
+# Export sang ONNX
+python3 -c "from ultralytics import YOLO; model = YOLO('runs/detect/cat_dog_detect/weights/best.pt'); model.export(format='onnx')"
+
+# Export sang TensorFlow
+python3 -c "from ultralytics import YOLO; model = YOLO('runs/detect/cat_dog_detect/weights/best.pt'); model.export(format='saved_model')"
+
+# Export sang TensorRT
+python3 -c "from ultralytics import YOLO; model = YOLO('runs/detect/cat_dog_detect/weights/best.pt'); model.export(format='engine')"
+```
+
+## Utilities
+
+```bash
+# Xem thông tin model
+python3 -c "from ultralytics import YOLO; model = YOLO('runs/detect/cat_dog_detect/weights/best.pt'); print(model.info())"
+
+# Kiểm tra CUDA
+python3 -c "import torch; print(f'CUDA available: {torch.cuda.is_available()}')"
+
+# Xem version
+python3 -c "from ultralytics import __version__; print(f'Ultralytics version: {__version__}')"
+```
+
+
+## Troubleshooting
+
+```bash
+# Kiểm tra Python version
+python3 --version
+
+# Kiểm tra pip packages
+pip list | grep ultralytics
+pip list | grep torch
+
+# Reinstall ultralytics
+pip uninstall ultralytics
+pip install ultralytics
+
+# Clear pip cache
+pip cache purge
+```
+

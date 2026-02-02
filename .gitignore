@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+ENV/
+
+# YOLO
+runs/
+*.pt
+*.onnx
+*.engine
+
+# Dataset (nếu quá lớn)
+dataset/dog-and-cat-detection/images/train/
+dataset/dog-and-cat-detection/images/val/
+dataset/dog-and-cat-detection/labels/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Visualization
+dataset_visualization.png
+dataset
