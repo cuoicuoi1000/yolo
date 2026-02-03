@@ -21,6 +21,7 @@ Bộ examples thực tế về OpenCV và YOLO cho computer vision.
 ### Advanced OpenCV
 - **09_color_detection.py** - Phát hiện màu, dominant colors, color tracking
 - **10_contour_detection.py** - Phát hiện contours, shape detection, centroids
+- **11_yolo_classification_full_flow.py** - Full flow phân loại ảnh: prepare, train, val, predict, export
 
 ## 🚀 Cách sử dụng
 
